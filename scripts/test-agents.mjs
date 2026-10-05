@@ -6,12 +6,13 @@ import {test} from 'node:test';
 import ts from 'typescript';
 const dir=path.resolve('.sites-runtime/test-modules');
 await mkdir(dir,{recursive:true});
-for(const [input,name] of [['lib/clearline.ts','clearline'],['lib/agents.ts','agents'],['app/api/agents/route.ts','route']]){
+for(const [input,name] of [['lib/clearline.ts','clearline'],['lib/agents.ts','agents'],['lib/workflow.ts','workflow'],['app/api/agents/route.ts','route']]){
  const source=(await readFile(input,'utf8')).replaceAll("from './clearline'","from './clearline.mjs'").replaceAll("from '@/lib/agents'","from './agents.mjs'");
  await writeFile(path.join(dir,`${name}.mjs`),ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ES2022}}).outputText);
 }
 const core=await import(pathToFileURL(path.join(dir,'clearline.mjs')));
 const agents=await import(pathToFileURL(path.join(dir,'agents.mjs')));
+const {transformAndVerify}=await import(pathToFileURL(path.join(dir,'workflow.mjs')));
 const {POST}=await import(pathToFileURL(path.join(dir,'route.mjs')));
 const input={action:'transform',source:core.sourceText,language:'English',grade:'7'};
 const testKey='sk-or-test-not-a-real-secret';
@@ -43,4 +44,25 @@ test('HTTP boundary rejects cross-origin, invalid JSON and missing credentials',
  assert.equal((await POST(req('{invalid'))).status,400);
  const withClientKey={...input,apiKey:testKey,model:'openai/gpt-4.1-mini'};assert.equal((await POST(req(JSON.stringify(withClientKey)))).status,400);
  assert.equal((await POST(req('x'.repeat(140001)))).status,413);
+});
+
+test('Verifier failure preserves the new Spanish output as pending, never old facts',async()=>{
+ const prepared=core.demoResult('Spanish');const published=[];const calls=[];
+ await assert.rejects(()=>transformAndVerify({title:'Imported terms',source:core.sourceText,language:'Spanish',grade:'7'},async(action,data)=>{
+  calls.push({action,data});if(action==='verify')throw new Error('Verifier timed out');return {sections:prepared.sections};
+ },result=>published.push(result),()=>{}),/Verifier timed out/);
+ assert.equal(published.length,1);assert.deepEqual(published[0].sections,prepared.sections);
+ assert.equal(published[0].language,'Spanish');assert.equal(published[0].verificationMode,'pending');assert.deepEqual(published[0].facts,[]);
+ assert.deepEqual(calls.map(call=>call.action),['transform','verify']);assert.deepEqual(calls[1].data.sections,prepared.sections);
+});
+test('Successful verification replaces pending state and retains flagged evidence',async()=>{
+ const prepared=core.demoResult();const published=[];
+ const facts=[{...prepared.facts[0],outputQuote:'Invented output quotation'}];
+ const result=await transformAndVerify({title:'Example',source:core.sourceText,language:'English',grade:'7'},async(action)=>action==='transform'?{sections:prepared.sections}:{facts,notes:['Needs review']},result=>published.push(result),()=>{});
+ assert.deepEqual(published.map(result=>result.verificationMode),['pending','live']);assert.equal(result.facts[0].status,'uncertain');
+});
+test('Writer failure does not publish an empty replacement or call the Verifier',async()=>{
+ const calls=[];const published=[];
+ await assert.rejects(()=>transformAndVerify({title:'Example',source:core.sourceText,language:'English',grade:'7'},async(action)=>{calls.push(action);throw new Error('Writer failed')},result=>published.push(result),()=>{}),/Writer failed/);
+ assert.deepEqual(calls,['transform']);assert.deepEqual(published,[]);
 });
