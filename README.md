@@ -1,10 +1,22 @@
-# SimplifyAI
+# SimplifyAI (Clearline)
 
 Make it clear. Keep it true.
 
 SimplifyAI is a document workspace for plain-language rewriting, translation, source-fidelity checking, and human correction. Our seven-person team built and presented it during the Tapia hackathon.
 
-This is my fork of the [team repository](https://github.com/achoi51/SimplifyAI). It preserves the team’s work and gives me a place to keep developing the project.
+This is a public copy of our private team repository, which was set up by [@achoi51](https://github.com/achoi51). It preserves the team’s work and gives me a place to keep developing the project.
+
+## Team
+
+Built by Team D at the Capital One GenAI Hackathon, Tapia Conference 2026:
+
+- Jonathan Chan, Baruch College
+- Joseph Crubaugh, Berea College
+- Adam Choi, RPI
+- Aarti Kumari, UMass Amherst
+- Dillon Santana, Georgia College & State University
+- Parker Frassrand, Georgia College & State University
+- Aibiike Shainazarova, National Louis University
 
 ## My contribution
 
@@ -31,7 +43,7 @@ This account is based on the team's review of `Team D slides simplifyai.pptx` an
 
 ## Development after the hackathon
 
-I’m using this fork for continued work. Completed changes:
+I’m using this repository for continued work. Completed changes:
 
 - Preserve the Writer's output when verification fails, show a pending status, and allow verification to be retried without rerunning the Writer.
 - Display the English source's estimated reading grade during translation review, with a clear language limitation.
