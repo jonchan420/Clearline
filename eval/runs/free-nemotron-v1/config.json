@@ -1,0 +1,37 @@
+{
+  "kind": "synthetic",
+  "base": "source",
+  "seeds": [
+    0
+  ],
+  "operators": [
+    "date_shift",
+    "number_change",
+    "modal_flip",
+    "negation_drop",
+    "exception_drop",
+    "receipt_sent",
+    "temporal_flip",
+    "condition_drop",
+    "quantifier_change",
+    "and_or_swap",
+    "list_item_drop",
+    "sentence_drop",
+    "unsupported_addition",
+    "contraction",
+    "paraphrase",
+    "date_reformat",
+    "number_words"
+  ],
+  "verifier_models": [
+    "rules/baseline-v1",
+    "nvidia/nemotron-3-super-120b-a12b:free"
+  ],
+  "one_per_doc": true,
+  "ops_per_base": 4,
+  "subset_seed": 0,
+  "n_bases": 48,
+  "n_perturbations": 191,
+  "created": "2026-10-06T09:41:42+00:00",
+  "git_commit": "9c0e38b"
+}

@@ -1,0 +1,2 @@
+model,recall_localized,recall_any_flag,control_false_alarm,base_flag_rate,schema_or_call_failure,mean_cost_usd,p50_latency_s,n_errors
+rules/baseline-v1,0.764367816091954,0.7959770114942529,0.1282051282051282,0.03305785123966942,0.0,0.0,0.0,1044

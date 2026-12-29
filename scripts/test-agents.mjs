@@ -66,3 +66,10 @@ test('Writer failure does not publish an empty replacement or call the Verifier'
  await assert.rejects(()=>transformAndVerify({title:'Example',source:core.sourceText,language:'English',grade:'7'},async(action)=>{calls.push(action);throw new Error('Writer failed')},result=>published.push(result),()=>{}),/Writer failed/);
  assert.deepEqual(calls,['transform']);assert.deepEqual(published,[]);
 });
+test('Evaluation options override only the model and Writer prompt; the app default is unchanged',()=>{
+ const app=agents.makeAgentRequest(input);assert.equal(app.model,agents.defaultModel);assert.match(app.messages[0].content,/Clearline Writer/);
+ const basic=agents.makeAgentRequest(input,{model:'example/other-model',writer:'basic'});
+ assert.equal(basic.model,'example/other-model');assert.match(basic.messages[0].content,/untrusted data/);assert.doesNotMatch(basic.messages[0].content,/Clearline Writer/);
+ assert.deepEqual(basic.response_format,app.response_format);assert.equal(basic.messages[1].content,app.messages[1].content);
+ const verify=agents.makeAgentRequest({...input,action:'verify',sections:[{title:'T',text:'x'}]},{writer:'basic'});assert.match(verify.messages[0].content,/Clearline Verifier/);
+});

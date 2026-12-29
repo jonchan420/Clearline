@@ -44,3 +44,11 @@ next-env.d.ts
 /.codex/
 /outputs/
 /work/
+
+# evaluation pipeline (jobs.jsonl is regenerated from each run's config.json)
+/eval/.venv/
+/eval/.cache/
+/eval/.pytest_cache/
+/eval/**/__pycache__/
+/eval/warehouse.duckdb
+/eval/runs/*/jobs.jsonl

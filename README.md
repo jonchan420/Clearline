@@ -2,6 +2,10 @@
 
 Make it clear. Keep it true.
 
+![Demo: an English document is translated and simplified into Spanish, then fact-checked](docs/demo.gif)
+
+*30-second cut of the hackathon demo; the model wait is sped up 12x. [Watch as MP4](docs/demo.mp4).*
+
 SimplifyAI is a document workspace for plain-language rewriting, translation, source-fidelity checking, and human correction. Our team built and presented it during the Tapia hackathon.
 
 This is a public copy of our private team repository, which was set up by [@achoi51](https://github.com/achoi51). It preserves the team’s work and gives me a place to keep developing the project.
@@ -49,6 +53,15 @@ I’m using this repository for continued work. Completed changes:
 - Preserve the Writer's output when verification fails, show a pending status, and allow verification to be retried without rerunning the Writer.
 - Display the English source's estimated reading grade during translation review, with a clear language limitation.
 - Add regression tests for failed Writer/Verifier requests, pending-to-verified transitions, and retention of flagged evidence.
+- Add an evaluation pipeline in [`eval/`](eval/README.md) that measures how well the Verifier catches meaning errors and which outputs need human review. It includes:
+  - a frozen benchmark of 121 excerpts from 48 public federal guidance pages;
+  - a generator of 13 typed meaning errors and 4 meaning-preserving controls;
+  - a rules-based baseline verifier;
+  - a job runner that reuses the app's own prompts and evidence checks with any OpenRouter model;
+  - a risk-ranked review queue with conformal (statistically calibrated) review thresholds;
+  - a DuckDB results warehouse.
+
+  Only the [rules-baseline run](eval/runs/baseline-v1/report/README.md) has complete results. It is a floor for comparison, not a measure of the LLM Verifier. The LLM runs are not finished.
 
 <!-- Example:
 - October 2026: Added PDF text extraction and tests for scanned documents.

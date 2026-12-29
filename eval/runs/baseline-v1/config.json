@@ -1,0 +1,35 @@
+{
+  "kind": "synthetic",
+  "base": "source",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "operators": [
+    "date_shift",
+    "number_change",
+    "modal_flip",
+    "negation_drop",
+    "exception_drop",
+    "receipt_sent",
+    "temporal_flip",
+    "condition_drop",
+    "quantifier_change",
+    "and_or_swap",
+    "list_item_drop",
+    "sentence_drop",
+    "unsupported_addition",
+    "contraction",
+    "paraphrase",
+    "date_reformat",
+    "number_words"
+  ],
+  "verifier_models": [
+    "rules/baseline-v1"
+  ],
+  "n_bases": 121,
+  "n_perturbations": 1200,
+  "created": "2026-10-06T09:30:58+00:00",
+  "git_commit": "9c0e38b"
+}
