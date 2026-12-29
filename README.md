@@ -2,7 +2,7 @@
 
 Make it clear. Keep it true.
 
-SimplifyAI is a document workspace for plain-language rewriting, translation, source-fidelity checking, and human correction. Our seven-person team built and presented it during the Tapia hackathon.
+SimplifyAI is a document workspace for plain-language rewriting, translation, source-fidelity checking, and human correction. Our team built and presented it during the Tapia hackathon.
 
 This is a public copy of our private team repository, which was set up by [@achoi51](https://github.com/achoi51). It preserves the team’s work and gives me a place to keep developing the project.
 
@@ -14,6 +14,7 @@ Built by Team D at the Capital One GenAI Hackathon, Tapia Conference 2026:
 - Joseph Crubaugh, Berea College
 - Adam Choi, RPI
 - Aarti Kumari, UMass Amherst
+- Tasmiya Fathima, UMass Amherst
 - Dillon Santana, Georgia College & State University
 - Parker Frassrand, Georgia College & State University
 - Aibiike Shainazarova, National Louis University
